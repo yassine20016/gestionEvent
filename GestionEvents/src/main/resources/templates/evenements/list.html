@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8">
+  <title>événements</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+  <style>
+    body {
+      background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+      min-height: 100vh;
+    }
+    .header {
+      background: #4361ee;
+      color: white;
+      padding: 1.2rem 0;
+      border-radius: 0 0 20px 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+    .card {
+      border: none;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      border-radius: 12px;
+      transition: transform 0.2s;
+      margin-bottom: 1.5rem;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+    }
+    .badge-type {
+      background: #a9d6e5;
+      color: #0a174e;
+      font-weight: 500;
+    }
+    .btn-action {
+      padding: 0.25rem 0.5rem;
+      font-size: 0.85rem;
+    }
+    .action-col {
+      min-width: 120px;
+    }
+  </style>
+</head>
+<body>
+<!-- En-tête -->
+<div class="header">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center">
+      <h2 class="mb-0">événements</h2>
+      <div>
+        <a href="/" class="btn btn-light btn-sm me-2">
+          <i class="bi bi-house-door"></i> Accueil
+        </a>
+        <a href="/organisateurs" class="btn btn-light btn-sm">
+          <i class="bi bi-people"></i> Organisateurs
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="container py-4">
+  <!-- Bouton Ajouter (ADMIN uniquement) -->
+  <div class="mb-4 text-end" sec:authorize="hasRole('ADMIN')">
+    <a href="/evenements/new" class="btn btn-success">
+      <i class="bi bi-plus-circle"></i> Ajouter un événement
+    </a>
+  </div>
+
+  <!-- Liste des événements -->
+  <div th:if="${!#lists.isEmpty(evenements)}">
+    <div class="row" th:each="e : ${evenements}">
+      <div class="col-12">
+        <div class="card p-3">
+          <div class="row align-items-center">
+            <div class="col-md-4">
+              <h5 class="mb-1" th:text="${e.titre}"></h5>
+              <p class="text-muted small mb-0" th:text="${e.description} ?: '—'"></p>
+            </div>
+            <div class="col-md-2 text-center">
+              <div class="fw-bold" th:text="${#temporals.format(e.date, 'dd MMM yyyy')}"></div>
+            </div>
+            <div class="col-md-3">
+              <span class="text-muted">Lieu : </span>
+              <span th:text="${e.lieu}"></span>
+            </div>
+            <div class="col-md-2">
+              <span class="text-muted">Organisateur : </span>
+              <span th:text="${e.organisateur?.nomComplet} ?: 'Non assigné'"></span>
+            </div>
+            <div class="col-md-1 text-center">
+              <span class="badge badge-type" th:each="type : ${e.types}" th:text="${type.nom}"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="text-center py-4" th:if="${#lists.isEmpty(evenements)}">
+    <div class="text-muted">
+      <i class="bi bi-calendar-x fs-1 d-block mb-2"></i>
+      Aucun événement pour le moment.
+    </div>
+  </div>
+</div>
+
+<footer class="text-center text-muted py-3 small">
+  👑by yassine khalifa👑
+</footer>
+</body>
+</html>
